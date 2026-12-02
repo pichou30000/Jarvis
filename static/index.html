@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05080f">
+  <title>Jarvis</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='none' stroke='%2336d6ff' stroke-width='10'/></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div id="orb" class="orb" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>JARVIS</h1>
+        <p id="status" class="status">En ligne</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="ttsBtn" class="icon-btn on" title="Lecture vocale des réponses" aria-pressed="true">🔊</button>
+      <button id="memBtn" class="icon-btn" title="Mémoire de Jarvis">🧠</button>
+      <button id="newBtn" class="icon-btn" title="Nouvelle conversation">＋</button>
+    </div>
+  </header>
+
+  <main id="chat" aria-live="polite">
+    <div class="msg bot intro">Bonjour. Je suis Jarvis. Parlez-moi avec le micro ou écrivez ci-dessous.</div>
+  </main>
+
+  <form id="form" autocomplete="off">
+    <button type="button" id="micBtn" class="mic" title="Parler (ou maintenir Espace)">🎙️</button>
+    <input id="input" type="text" placeholder="Demandez quelque chose à Jarvis…" aria-label="Message">
+    <button type="submit" id="sendBtn" class="send" title="Envoyer">➤</button>
+  </form>
+
+  <dialog id="memDialog">
+    <h2>Ce que Jarvis sait de vous</h2>
+    <ul id="memList"></ul>
+    <form method="dialog"><button>Fermer</button></form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
